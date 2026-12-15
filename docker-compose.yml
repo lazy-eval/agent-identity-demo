@@ -1,3 +1,4 @@
+name: agent-identity-demo
 # Agent identity demo: one sign-in, short-lived tokens per step, a policy check on every query.
 #   docker compose up -d --build
 #   python3 scripts/run_demo.py
@@ -16,7 +17,7 @@ services:
     ports: ["8180:8080"]
 
   opa:                 # the policy every Trino query is checked against
-    image: openpolicyagent/opa:latest
+    image: openpolicyagent/opa:1.23.2
     command:
       - run
       - --server
@@ -31,7 +32,7 @@ services:
     ports: ["8181:8181"]
 
   trino:               # the data platform; built-in TPC-H sample data
-    image: trinodb/trino:latest
+    image: trinodb/trino:484
     mem_limit: 3g
     volumes:
       - ./trino/access-control.properties:/etc/trino/access-control.properties:ro
@@ -51,7 +52,7 @@ services:
     depends_on: [keycloak, opa]
 
   trino-open:          # same Trino with no access control, only to measure what OPA adds
-    image: trinodb/trino:latest
+    image: trinodb/trino:484
     mem_limit: 3g
     volumes:
       - ./trino/catalog:/etc/trino/catalog:ro

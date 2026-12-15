@@ -1,3 +1,4 @@
 broker/broker
 results/run.log
 __pycache__/
+results/latest.json
