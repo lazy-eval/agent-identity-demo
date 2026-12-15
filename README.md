@@ -4,7 +4,7 @@ An AI agent that works for hours on one human sign-in, where every query carries
 person's name, the agent's name and the one use case it is working on, and a stolen
 token is worth five minutes and one use case.
 
-Companion code for the essay [AI agents call in your identity debt](https://lazyeval.ai/writing/agents-call-in-your-identity-debt/).
+Companion code for the essay [Your data platform works because people compensate for it. Agents won't.](https://lazyeval.ai/writing/agent-ready-data-platform/), where it is the example for Level 1: every query runs, and is recorded, as the person who asked.
 
 ## What's in it
 
@@ -39,19 +39,23 @@ Companion code for the essay [AI agents call in your identity debt](https://lazy
 
 ## Run it
 
-Needs Docker (with Compose) and Python 3.10+ (standard library only).
+Needs Docker (with Compose) and Python 3.10+ (standard library only). Coding agents: read [`AGENTS.md`](AGENTS.md).
 
 ```bash
-docker compose up -d --build                    # Keycloak, OPA, Trino, broker
-docker compose --profile baseline up -d         # optional: a second Trino with no checks, to measure what OPA adds
-python3 scripts/run_demo.py --minutes 15        # takes about 22 minutes; writes results/results.json
+make test      # broker and policy unit tests, no services needed
+make quick     # start everything, run the agent for 6 minutes, check the results (about 12 minutes)
+make demo      # the full 15-minute run from the essay (about 22 minutes)
+make check     # check the last run again and compare it with the reference run
+make down      # stop everything
 ```
 
-Tests that need no containers:
+`make help` lists every target. Without make:
 
 ```bash
-cd broker && go test ./...                      # broker: exchange, denials, sign-out, revocation, vault
-docker run --rm -v "$PWD/opa:/policy:ro" openpolicyagent/opa:latest test /policy   # policy
+docker compose --profile baseline up -d --build
+python3 scripts/wait_ready.py
+python3 scripts/run_demo.py --minutes 15 --out results/latest.json
+python3 scripts/check_results.py results/latest.json
 ```
 
 The users, client secrets and admin password are demo values. Change them before you
