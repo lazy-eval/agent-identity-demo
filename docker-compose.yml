@@ -1,0 +1,59 @@
+# Agent identity demo: one sign-in, short-lived tokens per step, a policy check on every query.
+#   docker compose up -d --build
+#   python3 scripts/run_demo.py
+services:
+  keycloak:            # stands in for your corporate identity provider (Okta, Entra ID, ...)
+    image: keycloak/keycloak:26.0
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_HOSTNAME: http://localhost:8180
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_HEALTH_ENABLED: "true"
+    volumes:
+      - ./keycloak/realm.json:/opt/keycloak/data/import/realm.json:ro
+    ports: ["8180:8080"]
+
+  opa:                 # the policy every Trino query is checked against
+    image: openpolicyagent/opa:latest
+    command:
+      - run
+      - --server
+      - --addr=0.0.0.0:8181
+      - --log-format=json
+      - --set=decision_logs.console=true
+      - /policy/policy.rego
+      - /policy/log_mask.rego
+      - /policy/data.json
+    volumes:
+      - ./opa:/policy:ro
+    ports: ["8181:8181"]
+
+  trino:               # the data platform; built-in TPC-H sample data
+    image: trinodb/trino:latest
+    mem_limit: 3g
+    volumes:
+      - ./trino/access-control.properties:/etc/trino/access-control.properties:ro
+      - ./trino/catalog:/etc/trino/catalog:ro
+    ports: ["8082:8080"]
+    depends_on: [opa]
+
+  broker:              # holds the person's refresh token; mints 5-minute tokens per step
+    build: ./broker
+    environment:
+      IDP_URL: http://keycloak:8080/realms/demo
+      IDP_ISSUER: http://localhost:8180/realms/demo
+      PUBLIC_URL: http://localhost:8081
+      OPA_URL: http://opa:8181
+      TOKEN_TTL_SECONDS: "300"
+    ports: ["8081:8081"]
+    depends_on: [keycloak, opa]
+
+  trino-open:          # same Trino with no access control, only to measure what OPA adds
+    image: trinodb/trino:latest
+    mem_limit: 3g
+    volumes:
+      - ./trino/catalog:/etc/trino/catalog:ro
+    ports: ["8083:8080"]
+    profiles: ["baseline"]

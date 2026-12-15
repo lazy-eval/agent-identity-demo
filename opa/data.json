@@ -1,0 +1,19 @@
+{
+  "config": {"issuer": "https://broker.demo.local", "audience": "trino"},
+  "use_cases": {
+    "segment-report": {
+      "description": "Customer counts and balances by market segment, for the person's own country",
+      "tables": ["tpch.tiny.customer", "tpch.tiny.nation"]
+    },
+    "order-trends": {
+      "description": "Order volumes over time",
+      "tables": ["tpch.tiny.orders"]
+    }
+  },
+  "countries": {"FRANCE": 6, "GERMANY": 7, "UNITED KINGDOM": 23},
+  "masks": {
+    "tpch.tiny.customer.phone": "concat('**-***-***-', substr(phone, 12, 4))",
+    "tpch.tiny.customer.address": "'(hidden)'"
+  },
+  "revoked": {"subjects": {}}
+}

@@ -1,0 +1,73 @@
+{
+  "realm": "demo",
+  "enabled": true,
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "eventsEnabled": true,
+  "eventsExpiration": 86400,
+  "enabledEventTypes": ["LOGIN", "LOGIN_ERROR", "CODE_TO_TOKEN", "REFRESH_TOKEN", "REFRESH_TOKEN_ERROR", "CLIENT_LOGIN", "LOGOUT"],
+  "attributes": {"userProfileEnabled": "true"},
+  "users": [
+    {
+      "username": "maya",
+      "enabled": true,
+      "email": "maya@example.com",
+      "emailVerified": true,
+      "firstName": "Maya",
+      "lastName": "Analyst",
+      "attributes": {"country": ["FRANCE"]},
+      "credentials": [{"type": "password", "value": "demo-password", "temporary": false}]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "token-broker",
+      "name": "Token broker",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "broker-secret-change-me",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["http://localhost:8081/callback"],
+      "webOrigins": [],
+      "attributes": {"pkce.code.challenge.method": "S256"},
+      "protocolMappers": [
+        {
+          "name": "country",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "country",
+            "claim.name": "country",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "userinfo.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "report-agent",
+      "name": "Report agent",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "agent-secret-change-me",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true
+    },
+    {
+      "clientId": "other-agent",
+      "name": "Some other agent",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "other-secret-change-me",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true
+    }
+  ]
+}

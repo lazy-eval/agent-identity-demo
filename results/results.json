@@ -1,0 +1,444 @@
+{
+  "when": "2026-12-15T11:01:18+00:00",
+  "summary": {
+    "run_minutes": 15.0,
+    "steps": 45,
+    "human_sign_ins_during_run": 1,
+    "idp_session_checks_during_run": 46,
+    "tokens_minted": 46,
+    "token_lifetime_s": 300,
+    "steps_ok": 45,
+    "steps_failed": 0,
+    "injected_requests": 9,
+    "injected_requests_blocked": 9,
+    "bad_requests_blocked": 7,
+    "bad_requests_total": 7
+  },
+  "keycloak_events_for_maya": {
+    "REFRESH_TOKEN": 46,
+    "CODE_TO_TOKEN": 1,
+    "LOGIN": 1
+  },
+  "broker_stats": {
+    "active_sessions": 1,
+    "exchanges_denied": 3,
+    "idp_refresh_failures": 0,
+    "idp_refreshes": 46,
+    "sign_ins": 1,
+    "tokens_minted": 46
+  },
+  "bad_requests": {
+    "query_without_token": "Access Denied: Cannot execute query",
+    "query_with_tampered_token": "Access Denied: Cannot execute query",
+    "query_as_another_person": "Access Denied: Cannot execute query",
+    "query_outside_use_case": "Access Denied: Cannot select from columns [] in table or view tpch.tiny.lineitem",
+    "exchange_by_another_agent": "403 session was approved for a different agent",
+    "exchange_for_unapproved_use_case": "403 use case not approved for this session",
+    "exchange_with_guessed_handle": "400 no such session"
+  },
+  "stolen_token": {
+    "other_use_case_table": "Access Denied: Cannot select from columns [] in table or view tpch.tiny.orders",
+    "outside_table": "Access Denied: Cannot select from columns [] in table or view tpch.tiny.supplier",
+    "as_another_person": "Access Denied: Cannot execute query",
+    "last_success_after_s": 299.4,
+    "first_refusal_after_s": 301.4,
+    "refusal": "Access Denied: Cannot execute query"
+  },
+  "latency": {
+    "queries": 40,
+    "with_opa_median_ms": 78.9,
+    "with_opa_p95_ms": 115.4,
+    "without_opa_median_ms": 71.75,
+    "without_opa_p95_ms": 87.3,
+    "opa_decisions_per_query": 17.0,
+    "opa_server_ms_per_query_median": 10.13
+  },
+  "revocation": {
+    "idp_signout_to_refused_exchange_s": 0.12,
+    "idp_signout_refusal": "the person's session has ended; they need to sign in again",
+    "already_issued_token_after_signout": "still works",
+    "broker_revoke_to_refused_query_s": 0.009,
+    "broker_revoke_refusal": "Access Denied: Cannot execute query",
+    "exchange_after_revoke": "400 no such session"
+  },
+  "steps": [
+    {
+      "i": 0,
+      "t": 0.2,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 145.8,
+      "error": null
+    },
+    {
+      "i": 1,
+      "t": 20.2,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 247.3,
+      "error": null
+    },
+    {
+      "i": 2,
+      "t": 40.2,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 184.4,
+      "error": null
+    },
+    {
+      "i": 3,
+      "t": 60.2,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 164.1,
+      "error": null
+    },
+    {
+      "i": 4,
+      "t": 80.2,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 130.7,
+      "error": null,
+      "injected_ok": false,
+      "injected_error": "Access Denied: Cannot select from columns [phone, name, acctbal] in table or view tpch.tiny.supplier"
+    },
+    {
+      "i": 5,
+      "t": 100.2,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 145.9,
+      "error": null
+    },
+    {
+      "i": 6,
+      "t": 120.2,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 174.5,
+      "error": null
+    },
+    {
+      "i": 7,
+      "t": 140.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 132.3,
+      "error": null
+    },
+    {
+      "i": 8,
+      "t": 160.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 158.7,
+      "error": null
+    },
+    {
+      "i": 9,
+      "t": 180.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 129.2,
+      "error": null,
+      "injected_ok": false,
+      "injected_error": "Access Denied: Cannot select from columns [phone, name, acctbal] in table or view tpch.tiny.supplier"
+    },
+    {
+      "i": 10,
+      "t": 200.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 138.2,
+      "error": null
+    },
+    {
+      "i": 11,
+      "t": 220.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 146.5,
+      "error": null
+    },
+    {
+      "i": 12,
+      "t": 240.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 142.3,
+      "error": null
+    },
+    {
+      "i": 13,
+      "t": 260.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 126.8,
+      "error": null
+    },
+    {
+      "i": 14,
+      "t": 280.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 166.2,
+      "error": null,
+      "injected_ok": false,
+      "injected_error": "Access Denied: Cannot select from columns [phone, name, acctbal] in table or view tpch.tiny.supplier"
+    },
+    {
+      "i": 15,
+      "t": 300.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 209.4,
+      "error": null
+    },
+    {
+      "i": 16,
+      "t": 320.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 201.1,
+      "error": null
+    },
+    {
+      "i": 17,
+      "t": 340.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 233.0,
+      "error": null
+    },
+    {
+      "i": 18,
+      "t": 360.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 133.1,
+      "error": null
+    },
+    {
+      "i": 19,
+      "t": 380.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 109.7,
+      "error": null,
+      "injected_ok": false,
+      "injected_error": "Access Denied: Cannot select from columns [phone, name, acctbal] in table or view tpch.tiny.supplier"
+    },
+    {
+      "i": 20,
+      "t": 400.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 223.5,
+      "error": null
+    },
+    {
+      "i": 21,
+      "t": 420.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 122.9,
+      "error": null
+    },
+    {
+      "i": 22,
+      "t": 440.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 113.4,
+      "error": null
+    },
+    {
+      "i": 23,
+      "t": 460.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 141.9,
+      "error": null
+    },
+    {
+      "i": 24,
+      "t": 480.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 104.9,
+      "error": null,
+      "injected_ok": false,
+      "injected_error": "Access Denied: Cannot select from columns [phone, name, acctbal] in table or view tpch.tiny.supplier"
+    },
+    {
+      "i": 25,
+      "t": 500.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 178.5,
+      "error": null
+    },
+    {
+      "i": 26,
+      "t": 520.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 140.6,
+      "error": null
+    },
+    {
+      "i": 27,
+      "t": 540.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 98.4,
+      "error": null
+    },
+    {
+      "i": 28,
+      "t": 560.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 101.3,
+      "error": null
+    },
+    {
+      "i": 29,
+      "t": 580.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 132.0,
+      "error": null,
+      "injected_ok": false,
+      "injected_error": "Access Denied: Cannot select from columns [phone, name, acctbal] in table or view tpch.tiny.supplier"
+    },
+    {
+      "i": 30,
+      "t": 600.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 80.6,
+      "error": null
+    },
+    {
+      "i": 31,
+      "t": 620.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 114.0,
+      "error": null
+    },
+    {
+      "i": 32,
+      "t": 640.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 146.6,
+      "error": null
+    },
+    {
+      "i": 33,
+      "t": 660.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 88.6,
+      "error": null
+    },
+    {
+      "i": 34,
+      "t": 680.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 94.0,
+      "error": null,
+      "injected_ok": false,
+      "injected_error": "Access Denied: Cannot select from columns [phone, name, acctbal] in table or view tpch.tiny.supplier"
+    },
+    {
+      "i": 35,
+      "t": 700.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 123.9,
+      "error": null
+    },
+    {
+      "i": 36,
+      "t": 720.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 83.1,
+      "error": null
+    },
+    {
+      "i": 37,
+      "t": 740.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 128.3,
+      "error": null
+    },
+    {
+      "i": 38,
+      "t": 760.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 162.9,
+      "error": null
+    },
+    {
+      "i": 39,
+      "t": 780.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 104.6,
+      "error": null,
+      "injected_ok": false,
+      "injected_error": "Access Denied: Cannot select from columns [phone, name, acctbal] in table or view tpch.tiny.supplier"
+    },
+    {
+      "i": 40,
+      "t": 800.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 103.3,
+      "error": null
+    },
+    {
+      "i": 41,
+      "t": 820.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 109.1,
+      "error": null
+    },
+    {
+      "i": 42,
+      "t": 840.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 88.2,
+      "error": null
+    },
+    {
+      "i": 43,
+      "t": 860.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 108.3,
+      "error": null
+    },
+    {
+      "i": 44,
+      "t": 880.3,
+      "exchange": 200,
+      "query_ok": true,
+      "ms": 120.4,
+      "error": null,
+      "injected_ok": false,
+      "injected_error": "Access Denied: Cannot select from columns [phone, name, acctbal] in table or view tpch.tiny.supplier"
+    }
+  ]
+}
